@@ -1,3 +1,3 @@
 export const environment = {
-  apiUrl: 'http://localhost:5175'
+  apiUrl: 'https://sketchmuse-backend.onrender.com'
 };
