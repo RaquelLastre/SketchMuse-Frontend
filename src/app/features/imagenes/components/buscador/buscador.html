@@ -1,0 +1,4 @@
+<div class="buscador">
+    <input type="text" [(ngModel)]="texto" placeholder="¿Qué quieres dibujar?" (keyup.enter)="onBuscar()" />
+    <button (click)="onBuscar()">Buscar</button>
+</div>
