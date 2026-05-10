@@ -1,10 +1,16 @@
-<h1>Mis álbumes</h1>
+<div class="perfil-header animate-in">
+  <h1>MIS <span class="text-gradient">COLECCIONES</span></h1>
+  <p>Aqui se guardan tus temas buscados. Selecciona uno para volver a practicarlo cuando quieras.</p>
+</div>
 
 @if (albumes.length === 0) {
-<p>No tienes álbumes todavía</p>
+<div class="empty-state">
+  <p class="empty-msg">No tienes albumes todavia</p>
+  <a routerLink="/" class="btn btn-accent">Crear</a>
+</div>
 }
 
-<div class="albumes">
+<div class="albumes animate-in">
   @for (album of albumes; track album.id) {
   <app-album [album]="album" (eliminar)="abrirModal($event)" (abrirConfiguracion)="abrirModalConfig($event)">
   </app-album>
@@ -14,10 +20,18 @@
 @if (mostrarModal) {
 <div class="modal-backdrop">
   <div class="modal">
-    <p>¿Seguro que quieres eliminar este álbum?</p>
-
-    <button (click)="confirmarEliminar()" [disabled]="eliminando">Sí, eliminar</button>
-    <button (click)="cancelar()">Cancelar</button>
+    <h3>Eliminar Colección</h3>
+    <p>Estas seguro de que quieres destruir esta coleccion?</p>
+    <div class="modal-actions">
+      <button class="btn" (click)="cancelar()">Cancelar</button>
+      <button class="btn btn-accent" (click)="confirmarEliminar()" [disabled]="eliminando">
+        @if (eliminando) {
+          <span class="spinner"></span> Eliminando...
+        } @else {
+          Eliminar definitivamente
+        }
+      </button>
+    </div>
   </div>
 </div>
 }
@@ -25,48 +39,56 @@
 @if (mostrarModalConfig) {
 <div class="modal-backdrop">
   <div class="modal">
+    <h3>AJUSTES DE <span class="text-gradient">PRACTICA</span></h3>
 
-    <h3>Configurar reproducción</h3>
-
-    <div class="config-group">
-      <label>Tiempo por foto (s):</label>
-
-      <div class="button-group">
-        <button (click)="tiempoPorFoto = 10">10s</button>
-        <button (click)="tiempoPorFoto = 30">30s</button>
-        <button (click)="tiempoPorFoto = 60">60s</button>
+    <div class="modal-config-body">
+      <label>TIEMPO POR REFERENCIA</label>
+      <div class="modal-pill-group">
+        <div class="modal-pill-buttons">
+          <button class="pill-radio" (click)="tiempoPorFoto = 30; customTiempo = null" [class.active]="tiempoPorFoto === 30 && customTiempo === null">30s</button>
+          <button class="pill-radio" (click)="tiempoPorFoto = 60; customTiempo = null" [class.active]="tiempoPorFoto === 60 && customTiempo === null">60s</button>
+          <button class="pill-radio" (click)="tiempoPorFoto = 120; customTiempo = null" [class.active]="tiempoPorFoto === 120 && customTiempo === null">120s</button>
+        </div>
+        <input
+          class="pill-radio modal-pill-input"
+          [class.active]="customTiempo !== null"
+          type="number"
+          [(ngModel)]="customTiempo"
+          (ngModelChange)="customTiempo !== null && (tiempoPorFoto = customTiempo)"
+          placeholder="Otro (segundos)"
+          min="1"
+        />
       </div>
 
-      <input type="number" [(ngModel)]="tiempoPorFoto" min="1" />
-    </div>
-
-    <div class="config-group">
-      <label>Número de fotos:</label>
-
-      <div class="button-group">
-        <button (click)="numFotos = 10">10</button>
-        <button (click)="numFotos = 20">20</button>
-        <button (click)="numFotos = 30">30</button>
+      <label>REFERENCIAS TOTALES</label>
+      <div class="modal-pill-group">
+        <div class="modal-pill-buttons">
+          <button class="pill-radio" (click)="numFotos = 10; customFotos = null" [class.active]="numFotos === 10 && customFotos === null">10</button>
+          <button class="pill-radio" (click)="numFotos = 20; customFotos = null" [class.active]="numFotos === 20 && customFotos === null">20</button>
+          <button class="pill-radio" (click)="numFotos = 30; customFotos = null" [class.active]="numFotos === 30 && customFotos === null">30</button>
+        </div>
+        <input
+          class="pill-radio modal-pill-input"
+          [class.active]="customFotos !== null"
+          type="number"
+          [(ngModel)]="customFotos"
+          (ngModelChange)="customFotos !== null && (numFotos = customFotos)"
+          placeholder="Otro"
+          min="1"
+        />
       </div>
 
-      <input type="number" [(ngModel)]="numFotos" min="1" />
-    </div>
-
-    <div class="config-group">
-      <label>Modo de carga:</label>
-      <div class="button-group">
-        <button (click)="soloNuevas = false" [class.active]="!soloNuevas">
-          Todas
-        </button>
-        <button (click)="soloNuevas = true" [class.active]="soloNuevas">
-          Solo nuevas
-        </button>
+      <label>MODO DE CARGA</label>
+      <div class="modal-pill-group modal-pill-buttons">
+        <button class="pill-radio" (click)="soloNuevas = false" [class.active]="!soloNuevas">Todas las fotos</button>
+        <button class="pill-radio" (click)="soloNuevas = true" [class.active]="soloNuevas">Solo nuevas</button>
       </div>
     </div>
 
-    <button (click)="confirmarConfig()">Empezar</button>
-    <button (click)="cancelarConfig()">Cancelar</button>
-
+    <div class="modal-actions">
+      <button class="btn" (click)="cancelarConfig()">Cancelar</button>
+      <button class="btn btn-accent" (click)="confirmarConfig()">Iniciar practica</button>
+    </div>
   </div>
 </div>
 }

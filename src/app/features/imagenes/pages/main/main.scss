@@ -1,73 +1,63 @@
-body {
-    margin: 0;
-    padding: 0;
+main, :host {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-.configuracion-busqueda {
-    text-align: center;
-    display: flex;
-    gap: 30px;
-    margin: auto;
-    padding: 15px;
-    background-color: #f9f9f9;
-    border-radius: 8px;
-    flex-wrap: wrap;
+app-buscador .btn {
+  display: none;
+}
 
-    .config-group {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
+.buscar-action {
+  display: flex;
+  justify-content: center;
+}
 
-        label {
-            font-size: 14px;
-            font-weight: 600;
-            color: #333;
-        }
+.buscar-btn {
+  padding: 1rem 3rem;
+  font-size: 1.1rem;
+}
 
-        .button-group {
-            display: flex;
-            gap: 8px;
+app-config-card .pill-group {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0;
+  width: 100%;
+}
 
-            button {
-                padding: 8px 16px;
-                border: 2px solid #ddd;
-                background-color: #fff;
-                border-radius: 4px;
-                font-size: 13px;
-                font-weight: 500;
-                cursor: pointer;
-                transition: all 0.3s ease;
+app-config-card .pill-buttons {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+}
 
-                &:hover {
-                    border-color: #4CAF50;
-                    color: #4CAF50;
-                }
+app-config-card .pill-input {
+  outline: none;
+  flex: 1;
+  min-width: 0;
+  text-align: center;
 
-                &.active {
-                    background-color: #4CAF50;
-                    border-color: #4CAF50;
-                    color: white;
-                }
-            }
-        }
+  &::placeholder {
+    color: var(--text-main);
+    font-weight: 700;
+  }
 
-        input {
-            padding: 8px 12px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 14px;
-            width: 150px;
-            transition: border-color 0.3s ease;
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
 
-            &:focus {
-                outline: none;
-                border-color: #4CAF50;
-                box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
-            }
+  &[type=number] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
 
-            &::placeholder {
-                color: #999;
-            }
-        }
-    }
+  &.active::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+  }
 }

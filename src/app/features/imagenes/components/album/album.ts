@@ -1,10 +1,10 @@
-import { CommonModule, DatePipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-album',
-  imports: [CommonModule, DatePipe],
+  imports: [CommonModule],
   templateUrl: './album.html',
   styleUrl: './album.scss',
 })

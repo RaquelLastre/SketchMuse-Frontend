@@ -1,6 +1,100 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
 
-.albumes{
-    padding: 20px;
-display: flex;
-gap: 10px;
+.perfil-header {
+  h1 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin: 0 0 0.5rem 0;
+    line-height: 1;
+  }
+
+  p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin: 0;
+  }
+}
+
+.albumes {
+  display: grid;
+  grid-template-columns: repeat(4, 280px);
+  justify-content: space-between;
+  row-gap: 2rem;
+}
+
+a{
+  text-decoration: none;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.empty-msg {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.modal-config-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin: 2rem 0;
+
+  label {
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+}
+
+.modal-pill-group {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.modal-pill-buttons {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.modal-pill-input {
+  outline: none;
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+
+  &::placeholder {
+    color: var(--text-main);
+    font-weight: 700;
+  }
+
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  &[type=number] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  &.active::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+  }
 }

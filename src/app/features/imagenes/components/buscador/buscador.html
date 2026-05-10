@@ -1,4 +1,6 @@
 <div class="buscador">
-    <input type="text" [(ngModel)]="texto" placeholder="¿Qué quieres dibujar?" (keyup.enter)="onBuscar()" />
-    <button (click)="onBuscar()">Buscar</button>
+    <input type="text" class="input-dark" [(ngModel)]="texto" placeholder="Ej: pose dinamica, retrato, paisaje..." />
+    @if (palabrasExcedidas) {
+        <p class="limite-msg">Máximo 3 palabras</p>
+    }
 </div>

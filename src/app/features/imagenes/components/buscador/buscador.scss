@@ -1,5 +1,19 @@
-div {
-    margin-top: 20%;
-    display: flex;
-    justify-content: center;
+.buscador {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 750px;
+  margin: 0 auto;
+
+  .btn {
+    padding: 0 2.5rem;
+    font-size: 1.1rem;
+    white-space: nowrap;
+  }
+}
+
+.limite-msg {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--grad-primary-start);
 }

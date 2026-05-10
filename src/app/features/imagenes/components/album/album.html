@@ -1,7 +1,10 @@
 <div class="album" (click)="verDetalle()">
     <!-- Icono clicable en esquina superior derecha -->
-    <button class="icon-button" (click)="eliminarClick($event)">
-        🗑️
+    <button class="icon-button" (click)="eliminarClick($event)" title="Eliminar album">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
     </button>
 
     <div class="container">
@@ -32,7 +35,7 @@
         <!-- Segundo apartado: Información -->
         <div class="section-info">
             <h1>{{ album.titulo }}</h1>
-            <p>{{ album.usedAt | date:'dd MMM yyyy' }}</p>
+            <p>{{ album.numImagenes }} imágenes</p>
         </div>
     </div>
 </div>

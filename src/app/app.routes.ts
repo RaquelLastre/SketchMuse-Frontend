@@ -4,8 +4,10 @@ import { Perfil } from './features/imagenes/pages/perfil/perfil';
 import { Referencias } from './features/imagenes/pages/referencias/referencias';
 import { Login } from './features/imagenes/pages/login/login';
 import { Register } from './features/imagenes/pages/register/register';
+import { Usuarios } from './features/imagenes/pages/usuarios/usuarios';
 import { authGuard } from './core/guards/auth-guard';
 import { noAuthGuard } from './core/guards/no-auth-guard';
+import { adminGuard } from './core/guards/admin-guard';
 
 export const routes: Routes = [
   {
@@ -38,5 +40,9 @@ export const routes: Routes = [
     path: 'album/:id',
     component: Referencias,
     canActivate: [authGuard]
+  }, {
+    path: 'admin/usuarios',
+    component: Usuarios,
+    canActivate: [adminGuard]
   }
 ];

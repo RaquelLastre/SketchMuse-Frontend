@@ -1,21 +1,84 @@
 @if (imagenes.length === 0) {
-<p>Cargando imágenes...</p>
+<p class="loading-msg">Cargando imagenes...</p>
 }
 
 @if (imagenActual) {
-<div class="navegacion">
-  <button (click)="anterior()" [disabled]="indiceActual === 0">‹ Anterior</button>
-  <span>{{ indiceActual + 1 }} / {{ imagenes.length }}</span>
-  <button (click)="siguiente()" [disabled]="indiceActual === imagenes.length - 1">Siguiente ›</button>
-</div>
-<div class="cronometro">
-  <div class="cronometro__barra-fondo">
-    <div class="cronometro__barra-progreso" [style.width.%]="progreso"></div>
-  </div>
-  <span class="cronometro__tiempo">{{ tiempoRestante }}s</span>
-</div>
+<div class="viewer-wrapper animate-in">
 
-<div class="imagen-visor">
-  <img [src]="imagenActual.url ?? imagenActual.urlSmall" [alt]="imagenActual.titulo ?? ''" />
+  <div class="viewer-bg" [style.backgroundImage]="bgUrl ? 'url(' + bgUrl + ')' : ''"></div>
+  <div class="transition-overlay" [class.active]="transitioning"></div>
+
+  <div class="viewer-top-bar">
+    <button class="btn btn-icon pause-btn" (click)="togglePausa()" [title]="pausado ? 'Reanudar' : 'Pausar'">
+      @if (pausado) {
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+      } @else {
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+        </svg>
+      }
+    </button>
+
+    <div class="timer-container">
+      <div class="timer-bar-bg">
+        <div class="timer-bar-fill" [class.resetting]="resetting" [style.width.%]="progreso"></div>
+      </div>
+      <span class="timer-text text-gradient">{{ tiempoRestante }}s</span>
+    </div>
+
+    <span class="viewer-counter">{{ indiceActual + 1 }} / {{ imagenes.length }}</span>
+  </div>
+
+  <div class="image-stage">
+    <img [src]="imagenActual.url ?? imagenActual.urlSmall" [alt]="imagenActual.titulo ?? ''" [class.img-transitioning]="transitioning" (load)="onImageLoaded()" />
+  </div>
+
+  <button class="nav-btn nav-prev btn btn-primary" (click)="anterior()" [disabled]="indiceActual === 0">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"/>
+    </svg>
+  </button>
+
+  <button class="nav-btn nav-next btn btn-primary" (click)="siguiente()">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"/>
+    </svg>
+  </button>
+
+</div>
+}
+
+@if (mostrarModalFin) {
+<div class="modal-backdrop">
+  <div class="modal">
+    <h3 class="text-gradient">¡Sesión completada!</h3>
+    @if (isLoggedIn) {
+      <p>¿Cuántas imágenes más quieres practicar?</p>
+      <input
+        class="input-dark"
+        type="number"
+        min="1"
+        placeholder="Número de nuevas referencias"
+        [(ngModel)]="extraFotos"
+      />
+      <div class="modal-actions">
+        <button class="btn" (click)="salir()">Salir</button>
+        <button class="btn btn-accent" (click)="seguirDibujando()" [disabled]="cargandoExtra">
+          @if (cargandoExtra) {
+            <span class="spinner"></span>
+          } @else {
+            Seguir dibujando
+          }
+        </button>
+      </div>
+    } @else {
+      <p>No hay más imágenes disponibles. Inicia sesión para acceder a más referencias.</p>
+      <div class="modal-actions">
+        <button class="btn" (click)="salir()">Salir</button>
+      </div>
+    }
+  </div>
 </div>
 }

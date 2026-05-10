@@ -1,18 +1,38 @@
-<form (ngSubmit)="onSubmit()" #f="ngForm">
-    <input type="email" [(ngModel)]="email" name="email" required placeholder="Email" />
-    <input type="password" [(ngModel)]="password" name="password" required placeholder="Contraseña" />
+<div class="login-wrapper animate-in">
+    <div class="login-info">
+        <h1>Bienvenido de <br>vuelta al <span class="text-gradient">Studio</span></h1>
+        <p>Accede a tus referencias personalizadas, sigue tu progreso y retoma tu viaje artistico. El lienzo te espera.</p>
+        <img
+            src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            alt="Estudio de Arte"
+            class="login-image"
+        />
+    </div>
 
-    @if (error) {
-    <p>{{ error }}</p>
-    }
+    <div class="login-form-container">
+        <h2>{{ tipo === 'login' ? 'Iniciar sesión' : 'Crear cuenta' }}</h2>
+        <form (ngSubmit)="onSubmit()" #f="ngForm">
+            <input type="email" class="input-dark" [(ngModel)]="email" name="email" required placeholder="Correo" />
+            <input type="password" class="input-dark" [(ngModel)]="password" name="password" required placeholder="Contraseña" />
 
-    <button type="submit">
-        {{ tipo === 'login' ? 'Entrar' : 'Registrarse' }}
-    </button>
+            @if (error) {
+            <p class="form-error">{{ error }}</p>
+            }
 
-    @if (tipo === 'login') {
-    <p>¿No tienes cuenta? <a routerLink="/register">Regístrate aquí</a></p>
-    } @else {
-    <p>¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>
-    }
-</form>
+            <button type="submit" class="btn btn-accent submit-btn" [disabled]="cargando">
+                @if (cargando) {
+                    <span class="spinner"></span>
+                    {{ tipo === 'login' ? 'Entrando...' : 'Creando cuenta...' }}
+                } @else {
+                    {{ tipo === 'login' ? 'Entrar al Studio' : 'Crear cuenta' }}
+                }
+            </button>
+
+            @if (tipo === 'login') {
+            <p class="form-link">No tienes cuenta? <a routerLink="/register">Registrate aquí</a></p>
+            } @else {
+            <p class="form-link">Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>
+            }
+        </form>
+    </div>
+</div>

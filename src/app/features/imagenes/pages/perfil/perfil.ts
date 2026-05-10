@@ -4,12 +4,12 @@ import { Album } from "../../components/album/album";
 import { CommonModule } from '@angular/common';
 import { Auth } from '../../../../core/services/auth';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-perfil',
   standalone: true,
-  imports: [Album, CommonModule, FormsModule],
+  imports: [Album, CommonModule, FormsModule, RouterModule],
   templateUrl: './perfil.html',
   styleUrl: './perfil.scss',
 })
@@ -23,9 +23,11 @@ export class Perfil implements OnInit {
   albumSeleccionado: number | null = null;
   mostrarModalConfig = false;
 
-  tiempoPorFoto: number = 10;
+  tiempoPorFoto: number = 30;
   numFotos: number = 10;
   soloNuevas: boolean = false;
+  customTiempo: number | null = null;
+  customFotos: number | null = null;
 
   constructor(private albumService: AlbumService, private authService: Auth, private cdr: ChangeDetectorRef, private router: Router) { }
 
@@ -58,6 +60,8 @@ export class Perfil implements OnInit {
     this.mostrarModalConfig = false;
     this.albumSeleccionado = null;
     this.soloNuevas = false;
+    this.customTiempo = null;
+    this.customFotos = null;
   }
 
   confirmarConfig() {

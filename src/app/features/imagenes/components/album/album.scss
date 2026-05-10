@@ -1,105 +1,146 @@
+:host {
+  display: block;
+  width: fit-content;
+}
+
 .album {
-    position: relative;
-    overflow: hidden;
-    width: 300px;
-    height: 250px;
-    border: 1px solid grey;
-    border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  width: 280px;
+  height: 220px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.03), transparent);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: var(--transition);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, var(--grad-primary-start), var(--grad-primary-end));
+    opacity: 0;
+    transition: opacity 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: 0;
+    border-radius: inherit;
+  }
+
+  &:hover {
+    border-color: transparent;
+    box-shadow: 0 10px 30px rgba(255, 62, 0, 0.4);
+    transform: translateY(-2px);
+
+    &::before {
+      opacity: 1;
+    }
+
+    .section-info h1,
+    .section-info p {
+      color: var(--text-main);
+    }
+  }
+
+  .icon-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 10;
+    background: rgba(255, 62, 0, 0.8);
+    border: none;
+    color: var(--text-main);
+    font-size: 1rem;
+    cursor: pointer;
     padding: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+
+    &:hover {
+      background: var(--grad-primary-start);
+      transform: scale(1.1);
+    }
+  }
+
+  .container {
     display: flex;
     flex-direction: column;
-    background-color: #f5f5f5;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+  }
 
-    /* Icono en esquina superior derecha */
-    .icon-button {
-        position: absolute;
-        top: 10px;
-        right: 10px;
-        z-index: 10;
-        background: none;
-        border: none;
-        font-size: 20px;
-        cursor: pointer;
-        padding: 5px;
-        border-radius: 50%;
-        transition: all 0.3s ease;
+  .section-images {
+    display: flex;
+    height: 55%;
+    width: 100%;
+    overflow: hidden;
 
-        &:hover {
-            background-color: rgba(0, 0, 0, 0.1);
-            transform: scale(1.1);
-        }
-    }
+    .half-top {
+      flex: 1;
+      overflow: hidden;
 
-    .container {
-        display: flex;
-        flex-direction: column;
+      img {
         width: 100%;
         height: 100%;
+        object-fit: cover;
+      }
     }
 
-    .section-images {
-        height: 70%;
-        display: flex;
-        height: 50%;
+    .half-bottom {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+
+      .small-image {
+        flex: 1;
         width: 100%;
+        height: 100%;
         overflow: hidden;
 
-        .half-top {
-            flex: 1;
-            overflow: hidden;
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          }
+      }
+    }
+  }
 
-            img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-            }
-        }
 
-        .half-bottom {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-            overflow: hidden;
+  .section-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1rem 1.2rem;
+    overflow: hidden;
+    border-top: 1px solid var(--border-color);
 
-            .small-image {
-                flex: 1;
-                width: 100%;
-                height: 100%;
-                overflow: hidden;
-
-                img {
-                    width: 100%;
-                    height: 100%;
-                    object-fit: cover;
-                }
-            }
-        }
+    h1 {
+      margin: 0 0 4px 0;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+      word-wrap: break-word;
+      text-transform: uppercase;
     }
 
-    /* Apartado 2: Información (h1 y p) */
-    .section-info {
-        height: 30%;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-start;
-        padding: 20px 15px;
-        overflow: hidden;
-
-        h1 {
-            margin: 0 0 10px 0;
-            font-size: 18px;
-            font-weight: bold;
-            color: #333;
-            line-height: 1.3;
-            word-wrap: break-word;
-        }
-
-        p {
-            margin: 0;
-            font-size: 12px;
-            color: #777;
-            line-height: 1.4;
-        }
+    p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
     }
+  }
 }
