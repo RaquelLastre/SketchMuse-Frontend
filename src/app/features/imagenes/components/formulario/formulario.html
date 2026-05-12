@@ -1,19 +1,25 @@
 <div class="login-wrapper animate-in">
     <div class="login-info">
         <h1>Bienvenido de <br>vuelta al <span class="text-gradient">Studio</span></h1>
-        <p>Accede a tus referencias personalizadas, sigue tu progreso y retoma tu viaje artistico. El lienzo te espera.</p>
-        <img
-            src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-            alt="Estudio de Arte"
-            class="login-image"
-        />
+        <p>Accede a tus referencias personalizadas, sigue tu progreso y retoma tu viaje artistico. El lienzo te espera.
+        </p>
+        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            alt="Estudio de Arte" class="login-image" />
     </div>
 
     <div class="login-form-container">
         <h2>{{ tipo === 'login' ? 'Iniciar sesión' : 'Crear cuenta' }}</h2>
         <form (ngSubmit)="onSubmit()" #f="ngForm">
             <input type="email" class="input-dark" [(ngModel)]="email" name="email" required placeholder="Correo" />
-            <input type="password" class="input-dark" [(ngModel)]="password" name="password" required placeholder="Contraseña" />
+            <div style="position: relative;">
+                <div class="password-input">
+                    <input [type]="mostrarPassword ? 'text' : 'password'" class="input-dark" [(ngModel)]="password"
+                        name="password" required placeholder="Contraseña" />
+
+                    <i class="fa-solid" [class.fa-eye]="!mostrarPassword" [class.fa-eye-slash]="mostrarPassword"
+                        (click)="mostrarPassword = !mostrarPassword"></i>
+                </div>
+            </div>
 
             @if (error) {
             <p class="form-error">{{ error }}</p>
@@ -21,10 +27,10 @@
 
             <button type="submit" class="btn btn-accent submit-btn" [disabled]="cargando">
                 @if (cargando) {
-                    <span class="spinner"></span>
-                    {{ tipo === 'login' ? 'Entrando...' : 'Creando cuenta...' }}
+                <span class="spinner"></span>
+                {{ tipo === 'login' ? 'Entrando...' : 'Creando cuenta...' }}
                 } @else {
-                    {{ tipo === 'login' ? 'Entrar al Studio' : 'Crear cuenta' }}
+                {{ tipo === 'login' ? 'Entrar al Studio' : 'Crear cuenta' }}
                 }
             </button>
 

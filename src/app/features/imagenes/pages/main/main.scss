@@ -1,8 +1,9 @@
-main, :host {
+main,
+:host {
   display: flex;
   flex-direction: column;
-  gap: 3rem;
-  padding: 4rem 2rem;
+  gap: 4rem;
+  padding: 5rem 2rem;
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -60,4 +61,20 @@ app-config-card .pill-input {
   &.active::placeholder {
     color: rgba(255, 255, 255, 0.5);
   }
+}
+
+.pill-input.error {
+  border: 2px solid #ff4d4d;
+}
+
+.error-text {
+  font-size: 0.8rem;
+  color: #ff6b6b;
+  text-align: center;
+  margin: 0px
+}
+
+.buscar-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

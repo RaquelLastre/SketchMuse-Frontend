@@ -104,3 +104,20 @@
     text-decoration: underline;
   }
 }
+
+.password-input {
+  position: relative;
+
+  .input-dark {
+    padding-right: 2.5rem;
+  }
+
+  i {
+    position: absolute;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: var(--text-muted);
+  }
+}

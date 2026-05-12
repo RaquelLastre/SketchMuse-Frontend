@@ -1,6 +1,7 @@
 <div class="page-header animate-in">
   <h1>ENTRENA TU <span class="text-gradient">MIRADA</span></h1>
-  <p>Busca un tema. Después elige cuanto tiempo dedicar a cada imagen y cuantas referencias quieres ver, y empieza a dibujar.</p>
+  <p>Busca un tema. Después elige cuanto tiempo dedicar a cada imagen y cuantas referencias quieres ver, y empieza a
+    dibujar.</p>
 </div>
 
 <app-buscador #buscadorRef (buscar)="buscar($event)"></app-buscador>
@@ -9,42 +10,47 @@
   <app-config-card titulo="Tiempo por referencia">
     <div class="pill-group">
       <div class="pill-buttons">
-        <button class="pill-radio" (click)="tiempoPorFoto = 30; customTiempo = null" [class.active]="tiempoPorFoto === 30 && customTiempo === null">30s</button>
-        <button class="pill-radio" (click)="tiempoPorFoto = 60; customTiempo = null" [class.active]="tiempoPorFoto === 60 && customTiempo === null">60s</button>
-        <button class="pill-radio" (click)="tiempoPorFoto = 120; customTiempo = null" [class.active]="tiempoPorFoto === 120 && customTiempo === null">120s</button>
+        <button class="pill-radio" (click)="tiempoPorFoto = 30; customTiempo = null; tiempoInvalido = false"
+          [class.active]="tiempoPorFoto === 30 && customTiempo === null">30s</button>
+        <button class="pill-radio" (click)="tiempoPorFoto = 60; customTiempo = null; tiempoInvalido = false"
+          [class.active]="tiempoPorFoto === 60 && customTiempo === null">60s</button>
+        <button class="pill-radio" (click)="tiempoPorFoto = 120; customTiempo = null; tiempoInvalido = false"
+          [class.active]="tiempoPorFoto === 120 && customTiempo === null">120s</button>
       </div>
-      <input
-        class="pill-radio pill-input"
-        [class.active]="customTiempo !== null"
-        type="number"
-        [(ngModel)]="customTiempo"
-        (ngModelChange)="customTiempo !== null && (tiempoPorFoto = customTiempo)"
-        placeholder="Otro (segundos)"
-        min="1"
-      />
+      <input class="pill-radio pill-input" [class.active]="customTiempo !== null" [class.error]="tiempoInvalido"
+        type="number" [(ngModel)]="customTiempo" (ngModelChange)="customTiempo !== null && (tiempoPorFoto = customTiempo);
+          tiempoInvalido = customTiempo !== null && (customTiempo < 5 || customTiempo > 600)"
+        [placeholder]="activoSec ? '' : 'Otro'" (focus)="activoSec = true" (blur)="activoSec = false" min="1"
+        max="600" />
     </div>
+    @if (tiempoInvalido) {<p class="error-text">Debe estar entre 5 y 600</p>}
   </app-config-card>
 
   <app-config-card titulo="Referencias totales">
     <div class="pill-group">
       <div class="pill-buttons">
-        <button class="pill-radio" (click)="numFotos = 10; customFotos = null" [class.active]="numFotos === 10 && customFotos === null">10</button>
-        <button class="pill-radio" (click)="numFotos = 20; customFotos = null" [class.active]="numFotos === 20 && customFotos === null">20</button>
-        <button class="pill-radio" (click)="numFotos = 30; customFotos = null" [class.active]="numFotos === 30 && customFotos === null">30</button>
+        <button class="pill-radio" (click)="numFotos = 10; customFotos = null; fotosInvalidas = false"
+          [class.active]="numFotos === 10 && customFotos === null">10</button>
+        <button class="pill-radio" (click)="numFotos = 20; customFotos = null; fotosInvalidas = false"
+          [class.active]="numFotos === 20 && customFotos === null">20</button>
+        <button class="pill-radio" (click)="numFotos = 30; customFotos = null; fotosInvalidas = false"
+          [class.active]="numFotos === 30 && customFotos === null">30</button>
       </div>
-      <input
-        class="pill-radio pill-input"
-        [class.active]="customFotos !== null"
-        type="number"
-        [(ngModel)]="customFotos"
-        (ngModelChange)="customFotos !== null && (numFotos = customFotos)"
-        placeholder="Otro"
-        min="1"
-      />
+      <input class="pill-radio pill-input" [class.active]="customFotos !== null" [class.error]="fotosInvalidas"
+        type="number" [(ngModel)]="customFotos" (ngModelChange)="customFotos !== null && (numFotos = customFotos);
+    fotosInvalidas = customFotos !== null && (customFotos < 5 || customFotos > 50)"
+        [placeholder]="activoRef ? '' : 'Otro'" (focus)="activoRef = true" (blur)="activoRef = false" min="5"
+        max="50" />
     </div>
+    @if (fotosInvalidas) {
+    <p class="error-text">Debe estar entre 5 y 50</p>
+    }
   </app-config-card>
 </div>
 
 <div class="buscar-action">
-  <button class="btn btn-accent buscar-btn" (click)="buscadorRef.onBuscar()">Buscar referencias</button>
+  <button class="btn btn-accent buscar-btn" [disabled]="tiempoInvalido || fotosInvalidas"
+    (click)="buscadorRef.onBuscar()">
+    Buscar referencias
+  </button>
 </div>

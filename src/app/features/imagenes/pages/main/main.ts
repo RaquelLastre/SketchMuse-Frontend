@@ -19,6 +19,10 @@ export class Main {
   numFotos: number = 10;
   customTiempo: number | null = null;
   customFotos: number | null = null;
+  activoRef = false;
+  activoSec = false;
+  tiempoInvalido = false;
+  fotosInvalidas = false;
 
   constructor(private router: Router, private authService: Auth) { }
 
@@ -28,6 +32,6 @@ export class Main {
 
   buscar(query: string) {
     const count = Math.max(1, Math.floor(Number(this.numFotos)));
-    this.router.navigate(['/references', query], { queryParams: { count: count, tiempo: this.tiempoPorFoto }  });
+    this.router.navigate(['/references', query], { queryParams: { count: count, tiempo: this.tiempoPorFoto } });
   }
 }

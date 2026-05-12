@@ -26,9 +26,9 @@
       <button class="btn" (click)="cancelar()">Cancelar</button>
       <button class="btn btn-accent" (click)="confirmarEliminar()" [disabled]="eliminando">
         @if (eliminando) {
-          <span class="spinner"></span> Eliminando...
+        <span class="spinner"></span> Eliminando...
         } @else {
-          Eliminar definitivamente
+        Eliminar definitivamente
         }
       </button>
     </div>
@@ -45,37 +45,35 @@
       <label>TIEMPO POR REFERENCIA</label>
       <div class="modal-pill-group">
         <div class="modal-pill-buttons">
-          <button class="pill-radio" (click)="tiempoPorFoto = 30; customTiempo = null" [class.active]="tiempoPorFoto === 30 && customTiempo === null">30s</button>
-          <button class="pill-radio" (click)="tiempoPorFoto = 60; customTiempo = null" [class.active]="tiempoPorFoto === 60 && customTiempo === null">60s</button>
-          <button class="pill-radio" (click)="tiempoPorFoto = 120; customTiempo = null" [class.active]="tiempoPorFoto === 120 && customTiempo === null">120s</button>
+          <button class="pill-radio" (click)="tiempoPorFoto = 30; customTiempo = null ; tiempoInvalido = false"
+            [class.active]="tiempoPorFoto === 30 && customTiempo === null">30s</button>
+          <button class="pill-radio" (click)="tiempoPorFoto = 60; customTiempo = null; tiempoInvalido = false"
+            [class.active]="tiempoPorFoto === 60 && customTiempo === null">60s</button>
+          <button class="pill-radio" (click)="tiempoPorFoto = 120; customTiempo = null; tiempoInvalido = false"
+            [class.active]="tiempoPorFoto === 120 && customTiempo === null">120s</button>
         </div>
-        <input
-          class="pill-radio modal-pill-input"
-          [class.active]="customTiempo !== null"
-          type="number"
-          [(ngModel)]="customTiempo"
-          (ngModelChange)="customTiempo !== null && (tiempoPorFoto = customTiempo)"
-          placeholder="Otro (segundos)"
-          min="1"
-        />
+        <input class="pill-radio modal-pill-input" [class.active]="customTiempo !== null" [class.error]="tiempoInvalido"
+          type="number" [(ngModel)]="customTiempo" (ngModelChange)="customTiempo !== null && (tiempoPorFoto = customTiempo);
+    tiempoInvalido = customTiempo !== null && (customTiempo < 5 || customTiempo > 600)" placeholder="Otro (segundos)"
+          min="5" max="600" />
+        @if (tiempoInvalido) {<p class="error-text">Debe estar entre 5 y 600</p>}
       </div>
 
       <label>REFERENCIAS TOTALES</label>
       <div class="modal-pill-group">
         <div class="modal-pill-buttons">
-          <button class="pill-radio" (click)="numFotos = 10; customFotos = null" [class.active]="numFotos === 10 && customFotos === null">10</button>
-          <button class="pill-radio" (click)="numFotos = 20; customFotos = null" [class.active]="numFotos === 20 && customFotos === null">20</button>
-          <button class="pill-radio" (click)="numFotos = 30; customFotos = null" [class.active]="numFotos === 30 && customFotos === null">30</button>
+          <button class="pill-radio" (click)="numFotos = 10; customFotos = null; fotosInvalidas = false"
+            [class.active]="numFotos === 10 && customFotos === null">10</button>
+          <button class="pill-radio" (click)="numFotos = 20; customFotos = null; fotosInvalidas = false"
+            [class.active]="numFotos === 20 && customFotos === null">20</button>
+          <button class="pill-radio" (click)="numFotos = 30; customFotos = null; fotosInvalidas = false"
+            [class.active]="numFotos === 30 && customFotos === null">30</button>
         </div>
-        <input
-          class="pill-radio modal-pill-input"
-          [class.active]="customFotos !== null"
-          type="number"
-          [(ngModel)]="customFotos"
-          (ngModelChange)="customFotos !== null && (numFotos = customFotos)"
-          placeholder="Otro"
-          min="1"
-        />
+        <input class="pill-radio modal-pill-input" [class.active]="customFotos !== null" [class.error]="fotosInvalidas"
+          type="number" [(ngModel)]="customFotos" (ngModelChange)="customFotos !== null && (numFotos = customFotos);
+    fotosInvalidas = customFotos !== null && (customFotos < 5 || customFotos > 50)" placeholder="Otro" min="5"
+          max="50" />
+        @if (fotosInvalidas) {<p class="error-text">Debe estar entre 5 y 50</p>}
       </div>
 
       <label>MODO DE CARGA</label>
@@ -87,7 +85,7 @@
 
     <div class="modal-actions">
       <button class="btn" (click)="cancelarConfig()">Cancelar</button>
-      <button class="btn btn-accent" (click)="confirmarConfig()">Iniciar practica</button>
+      <button class="btn btn-accent" [disabled]="tiempoInvalido || fotosInvalidas" (click)="confirmarConfig()">Iniciar practica</button>
     </div>
   </div>
 </div>

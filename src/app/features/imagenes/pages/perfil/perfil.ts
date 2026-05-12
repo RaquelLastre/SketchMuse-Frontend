@@ -28,6 +28,9 @@ export class Perfil implements OnInit {
   soloNuevas: boolean = false;
   customTiempo: number | null = null;
   customFotos: number | null = null;
+  
+  tiempoInvalido = false;
+  fotosInvalidas = false;
 
   constructor(private albumService: AlbumService, private authService: Auth, private cdr: ChangeDetectorRef, private router: Router) { }
 

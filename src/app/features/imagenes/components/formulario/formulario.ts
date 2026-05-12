@@ -16,6 +16,7 @@ export class Formulario {
   password = '';
   error = '';
   cargando = false;
+  mostrarPassword = false;
 
   constructor(
     private authService: Auth,
