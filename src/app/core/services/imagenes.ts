@@ -1,6 +1,5 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Imagen } from '../../features/imagenes/models/imagen.model';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environment';
 
@@ -12,14 +11,7 @@ export class Imagenes {
 
   constructor(private http: HttpClient) { }
 
-  buscarImagenes(query: string, count: number): Observable<Imagen[]> {
-    return this.http.get<Imagen[]>(`${this.apiUrl}?query=${query}&count=${count}`)
+  buscarImagenes(query: string, count: number): Observable<any[]> {
+    return this.http.get<any[]>(`${this.apiUrl}?query=${query}&count=${count}`)
   }
-  
-  guardarAlbum(query: string, imagenes: Imagen[]) {
-  return this.http.post(`${environment.apiUrl}/api/album`, {
-    query: query,
-    imagenes: imagenes
-  });
-}
 }

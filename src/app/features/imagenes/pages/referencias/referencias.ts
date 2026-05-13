@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AlbumService } from '../../../../core/services/album/album-service';
+import { AlbumService } from '../../../../core/services/album-service';
 import { Imagenes } from '../../../../core/services/imagenes';
 import { Auth } from '../../../../core/services/auth';
 import { CommonModule } from '@angular/common';

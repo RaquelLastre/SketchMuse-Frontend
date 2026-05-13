@@ -9,7 +9,7 @@
 
     <div class="login-form-container">
         <h2>{{ tipo === 'login' ? 'Iniciar sesión' : 'Crear cuenta' }}</h2>
-        <form (ngSubmit)="onSubmit()" #f="ngForm">
+        <form (ngSubmit)="onSubmit()">
             <input type="email" class="input-dark" [(ngModel)]="email" name="email" required placeholder="Correo" />
             <div style="position: relative;">
                 <div class="password-input">

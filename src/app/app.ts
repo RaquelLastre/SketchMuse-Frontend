@@ -9,5 +9,4 @@ import { Header } from './features/imagenes/components/header/header';
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('SketchMuse-Front');
 }

@@ -12,15 +12,14 @@ export class Auth {
 
   constructor(private http: HttpClient) { }
 
-  login(email: string, password: string): Observable<any> {
-    return this.http.post(`${this.apiUrl}/login`, {
-      email,
-      password
-    });
+  login(email: string, password: string): Observable<{ token: string }> {
+    return this.http.post<{ token: string }>(`${this.apiUrl}/login`, { email, password });
   }
-  register(email: string, password: string) {
-    return this.http.post(this.apiUrl + '/register', { email, password });
+
+  register(email: string, password: string): Observable<{ token: string }> {
+    return this.http.post<{ token: string }>(`${this.apiUrl}/register`, { email, password });
   }
+
   isLoggedIn(): boolean {
     return !!localStorage.getItem('token');
   }
@@ -33,8 +32,8 @@ export class Auth {
     const token = localStorage.getItem('token');
     if (!token) return null;
     try {
-      const payload = JSON.parse(atob(token.split('.')[1]));
-      return payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'] ?? null;
+      const payload = JSON.parse(atob(token.split('.')[1])); //atob convierte el token en base64 a JSON
+      return payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'] ?? null; //El rol suele ir despies del primer punto del token (1) y esta es la ruta de .NET para acceder a él
     } catch {
       return null;
     }

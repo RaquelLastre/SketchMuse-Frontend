@@ -25,9 +25,9 @@
 
 .albumes {
   display: grid;
-  grid-template-columns: repeat(4, 280px);
-  justify-content: space-between;
-  row-gap: 2rem;
+  grid-template-columns: repeat(auto-fill, 280px);
+  justify-content: center;
+  gap: 2rem;
 }
 
 a{
@@ -87,11 +87,6 @@ a{
   &::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
-  }
-
-  &[type=number] {
-    -moz-appearance: textfield;
-    appearance: textfield;
   }
 
   &.active::placeholder {

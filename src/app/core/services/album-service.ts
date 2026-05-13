@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { environment } from '../../../../environment';
 import { Observable } from 'rxjs';
+import { environment } from '../../../environment';
 
 @Injectable({
   providedIn: 'root',
@@ -11,15 +11,17 @@ export class AlbumService {
 
   constructor(private http: HttpClient) { }
 
-  getMisAlbumes() {
+  getMisAlbumes(): Observable<any[]> {
     return this.http.get<any[]>(`${this.apiUrl}/user-albumes`);
   }
+
   getImagenesAlbum(albumId: number, count: number, soloNuevas: boolean = false): Observable<any[]> {
     return this.http.get<any[]>(
       `${this.apiUrl}/${albumId}/imagenes?count=${count}&soloNuevas=${soloNuevas}`
     );
   }
-  eliminarAlbum(albumId: number) {
-    return this.http.delete(`${this.apiUrl}/delete-album/${albumId}`);
+
+  eliminarAlbum(albumId: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/delete-album/${albumId}`);
   }
 }

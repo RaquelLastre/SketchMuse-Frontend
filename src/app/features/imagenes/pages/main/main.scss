@@ -47,17 +47,12 @@ app-config-card .pill-input {
     font-weight: 700;
   }
 
-  &::-webkit-outer-spin-button,
+  &::-webkit-outer-spin-button, //para no ver las flechitas del input de numero
   &::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
   }
-
-  &[type=number] {
-    -moz-appearance: textfield;
-    appearance: textfield;
-  }
-
+  
   &.active::placeholder {
     color: rgba(255, 255, 255, 0.5);
   }

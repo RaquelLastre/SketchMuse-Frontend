@@ -1,5 +1,5 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
-import { AlbumService } from '../../../../core/services/album/album-service';
+import { AlbumService } from '../../../../core/services/album-service';
 import { Album } from "../../components/album/album";
 import { CommonModule } from '@angular/common';
 import { Auth } from '../../../../core/services/auth';
@@ -8,7 +8,6 @@ import { Router, RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-perfil',
-  standalone: true,
   imports: [Album, CommonModule, FormsModule, RouterModule],
   templateUrl: './perfil.html',
   styleUrl: './perfil.scss',

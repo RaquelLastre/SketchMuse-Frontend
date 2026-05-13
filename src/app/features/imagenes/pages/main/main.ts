@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { Imagen } from '../../models/imagen.model';
 import { Buscador } from "../../components/buscador/buscador";
 import { ConfigCard } from "../../components/config-card/config-card";
 import { Auth } from '../../../../core/services/auth';
@@ -14,7 +13,6 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './main.scss',
 })
 export class Main {
-  imagenes: Imagen[] = []
   tiempoPorFoto: number = 30;
   numFotos: number = 10;
   customTiempo: number | null = null;

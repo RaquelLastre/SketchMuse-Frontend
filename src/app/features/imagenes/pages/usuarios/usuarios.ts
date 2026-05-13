@@ -4,7 +4,6 @@ import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-usuarios',
-  standalone: true,
   imports: [CommonModule],
   templateUrl: './usuarios.html',
   styleUrl: './usuarios.scss',
